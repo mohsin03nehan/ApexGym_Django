@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexGym | Shopping Cart</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container navbar">
+      <a href="{% url 'home' %}" class="logo" aria-label="ApexGym Home">Apex<span>Gym</span></a>
+
+      <div class="nav-right">
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'product' %}">Product</a></li>
+            <li><a href="{% url 'checkout' %}">Checkout</a></li>
+            <li><a href="{% url 'cart' %}" class="cart-link active">Cart (3)</a></li>
+          </ul>
+        </nav>
+
+        <input type="checkbox" id="theme-toggle" class="theme-toggle-input" aria-label="Toggle dark and light mode">
+        <label for="theme-toggle" class="theme-toggle-label">
+          <span class="label-dark">Dark</span>
+          <span class="label-light">Light</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <h1 class="page-heading">Your Shopping Cart</h1>
+
+    <div class="table-responsive">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th scope="col">Image</th>
+            <th scope="col">Product</th>
+            <th scope="col">Price</th>
+            <th scope="col">Qty</th>
+            <th scope="col">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><img src="https://images.unsplash.com/photo-1630431174871-3c4a7a661a5d?w=" alt="ApexGym Pro Duffle Bag 40L" class="cart-item-img"></td>
+            <td><a href="{% url 'product' %}#duffle-bag"><strong>ApexGym Pro Duffle Bag (40L)</strong></a></td>
+            <td>Rs 3,499</td>
+            <td>1</td>
+            <td><strong>Rs 3,499</strong></td>
+          </tr>
+          <tr>
+            <td><img src="https://images.unsplash.com/photo-1624469786827-13be4e09a992?w=" alt="Insulated Steel Bottle 1L" class="cart-item-img"></td>
+            <td><a href="{% url 'product' %}#steel-bottle"><strong>Insulated Steel Bottle (1L)</strong></a></td>
+            <td>Rs 1,899</td>
+            <td>2</td>
+            <td><strong>Rs 3,798</strong></td>
+          </tr>
+          <tr>
+            <td><img src="https://images.unsplash.com/photo-1582852567809-a25c21a13ee6?w=" alt="Padded Lifting Straps Pair" class="cart-item-img"></td>
+            <td><a href="{% url 'product' %}#lifting-straps"><strong>Padded Lifting Straps (Pair)</strong></a></td>
+            <td>Rs 1,199</td>
+            <td>1</td>
+            <td><strong>Rs 1,199</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="order-summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Order Summary</h2>
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>Rs 8,496</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery Charges</span>
+        <span>Rs 250</span>
+      </div>
+      <div class="summary-row summary-total">
+        <span>Grand Total</span>
+        <span>Rs 8,746</span>
+      </div>
+      <a href="{% url 'checkout' %}" class="btn btn-full">Proceed to Checkout</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="footer-brand">Apex<span>Gym</span></p>
+      <p>&copy; 2026 ApexGym. All rights reserved.</p>
+      <p>Gym Bags, Bottles &amp; Training Gear &bull; Nationwide Delivery Across Pakistan</p>
+    </div>
+  </footer>
+</body>
+</html>
